@@ -1,0 +1,63 @@
+class StackTemplates:
+    """Шаблони Docker Compose для різних сервісів"""
+
+    NPM = """
+version: '3'
+services:
+    app:
+        image: 'jc21/nginx-proxy-manager:latest'
+        restart: unless-stopped
+        ports:
+            - '80:80'
+            - '81:81'
+            - '443:443'
+        environment:
+            INITIAL_ADMIN_EMAIL: ${INITIAL_ADMIN_EMAIL}
+            INITIAL_ADMIN_PASSWORD: ${INITIAL_ADMIN_PASSWORD}
+        volumes:
+            - ~/containers/npm/data:/data
+            - ~/containers/npmletsencrypt:/etc/letsencrypt
+        networks:
+            - web
+networks:
+    web:
+        external: true
+"""
+
+    WIREGUARD = """
+version: "3"
+services:
+    wg-easy:
+        image: ghcr.io/wg-easy/wg-easy:15
+        container_name: wg-easy
+        restart: unless-stopped
+        environment:
+          - INIT_ENABLED=true
+          - INIT_USERNAME=${WG_ADMIN_USER}
+          - INIT_PASSWORD=${WG_ADMIN_PASS}
+          - INIT_HOST=${WG_HOST}
+          - INIT_PORT=${WG_PORT}
+          - INIT_DNS=1.1.1.1,8.8.8.8
+          - INIT_IPV4_CIDR=10.10.0.0/24
+          - INIT_IPV6_CIDR=fdcc::/64
+          - INSECURE=true
+        volumes:
+          - ~/containers/wg-easy:/etc/wireguard
+          - /lib/modules:/lib/modules:ro
+        ports:
+          - "${WG_PORT}:${WG_PORT}/udp"
+        cap_add:
+          - NET_ADMIN
+          - SYS_MODULE
+        sysctls:
+          - net.ipv4.ip_forward=1
+          - net.ipv4.conf.all.src_valid_mark=1
+          - net.ipv6.conf.all.disable_ipv6=0
+          - net.ipv6.conf.all.forwarding=1
+          - net.ipv6.conf.default.forwarding=1
+        networks:
+            - web
+networks:
+    web:
+        external: true
+"""
