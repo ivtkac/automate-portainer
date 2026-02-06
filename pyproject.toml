@@ -1,7 +1,7 @@
 [project]
-name = "automate"
+name = "automate-portainer"
 version = "0.1.0"
-description = "Add your description here"
+description = "Automation for Portainer"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
