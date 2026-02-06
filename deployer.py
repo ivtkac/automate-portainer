@@ -57,7 +57,6 @@ class StackDeployer:
                 return False
 
             success = True
-            npm_deployed = False
             for stack in stacks:
                 result = client.deploy_stack(
                     stack_name=stack["name"],
