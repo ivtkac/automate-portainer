@@ -1,5 +1,8 @@
 class StackTemplates:
-    """Шаблони Docker Compose для різних сервісів"""
+    """
+    YAML-шаблони для Docker Compose для різних сервісів
+    Використовує синтаксис ${VAR} для динамічної підстановки значень через API Portainer.
+    """
 
     NPM = """
 version: '3'

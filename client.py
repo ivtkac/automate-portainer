@@ -20,9 +20,20 @@ logger = logging.getLogger(__name__)
 
 
 class PortainerClient:
-    """Клієнт для взаємодії з API Portainer"""
+    """
+    Клієнт для взаємодії з API Portainer.
+
+    Підтримує автентифікацію через JWT, пошук ID endpoints та розгортання Stack (Docker Compose)
+    """
 
     def __init__(self, ip: str, username: str, password: str, port: int = 9443):
+        """
+        Ініціалізація клієнта.
+        :param ip: IP-адреса сервера Portainer
+        :param username: Логін Portainer
+        :param password: Пароль Portainer
+        :param port: Порт (за замовчуванням 9443 для HTTPS)
+        """
         self.ip = ip
         self.base_url = f"https://{ip}:{port}/api"
         self.origin_url = f"https://{ip}:{port}"
@@ -46,6 +57,10 @@ class PortainerClient:
         return response
 
     def authenticate(self) -> bool:
+        """
+        Виконує вхід у Portainer та отримує JWT токен.
+        :return: True, якщо автентфікація успішна.
+        """
         try:
             logger.info(f"[{self.ip}] Authenticating...")
 
@@ -114,6 +129,14 @@ class PortainerClient:
         endpoint_id: int,
         env_vars: dict[str, str] | None = None,
     ) -> bool:
+        """
+        Розгортає новий стек на вказаному ендпоінті.
+        
+        :param stack_name: Назва стеку у Portainer
+        :param stack_content: Docker Compose текст
+        :param endpoint_id: ID середовища (напр. 1 для local)
+        :param env_vars: Словник змінних оточення {КЛЮЧ: ЗНАЧЕННЯ}
+        """
         if not self.jwt_token:
             logger.error(f"[{self.ip}] Not authenticated")
             return False

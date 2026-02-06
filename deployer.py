@@ -21,10 +21,17 @@ logger = logging.getLogger(__name__)
 
 
 class StackDeployer:
+    """
+    Менеджер для розгортання стеку.
+    Відповідає за ітерацію по списку серверів (VM) та запуск деплою.
+    """
     def __init__(self, vms: list[dict]):
         self.vms = vms
 
     def deploy_to_vm(self, vm_config: dict, stacks: list[dict]) -> bool:
+        """
+        Виконує повний цикл деплою для конкретної машини. 
+        """
         try:
             logger.info(f"[{vm_config['ip']}] VM Configuration:")
             logger.info(
